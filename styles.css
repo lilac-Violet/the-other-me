@@ -15,3 +15,36 @@ header{height:68px;position:sticky;top:0;z-index:20;display:flex;align-items:cen
 /* Timeline Dash arcade */
 .arcade{overflow:hidden}.arcade-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.arcade-head h2{font-size:30px;margin:9px 0 4px}.arcade-head p{max-width:460px}.arcade-stats{display:grid;gap:8px;min-width:115px;padding:12px;border:1px solid var(--line);border-radius:6px;background:#0c1225}.arcade-stats span{display:flex;justify-content:space-between;gap:12px;font:8px var(--mono);color:var(--dim)}.arcade-stats b{color:var(--cyan);font-weight:500}.arcade-stats span:nth-child(2) b{color:var(--pink)}.arcade-screen{position:relative;margin-top:16px;border:1px solid #384568;border-radius:7px;overflow:hidden;background:#090e1e}.arcade-screen canvas{display:block;width:100%;height:auto;aspect-ratio:900/430;touch-action:pan-y}.arcade-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;background:#080b16c9;backdrop-filter:blur(5px)}.arcade-overlay[hidden]{display:none}.arcade-overlay>div{max-width:430px}.arcade-overlay small{font:8px var(--mono);letter-spacing:.14em;color:var(--cyan)}.arcade-overlay h3{font:700 clamp(23px,4vw,38px)/1.05 var(--display);margin:13px 0;color:var(--pink)}.arcade-overlay p{font-size:11px;line-height:1.8;color:#c0c8dc}.arcade-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.arcade-controls>span{font:8px var(--mono);color:var(--dim)}.arcade-controls>span b{color:var(--cyan);padding:0 3px}.arcade-controls>div{display:flex;gap:7px}.arcade-controls button{min-width:43px;min-height:38px;border:1px solid #3b496d;border-radius:5px;background:#1a2240;color:var(--cyan);font:16px var(--mono)}.arcade-controls button:active{background:#62e8e626}.arcade-controls #dash-pause{font:8px var(--mono);min-width:80px;color:var(--muted)}.arcade-controls button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:760px){.arcade-head{display:block}.arcade-stats{grid-template-columns:repeat(3,1fr);margin-top:14px}.arcade-stats span{display:grid;gap:4px}.arcade-controls>span{font-size:7px}.arcade-overlay p{font-size:10px}.arcade-overlay h3{font-size:23px}.arcade-overlay .primary{padding:12px}.arcade-controls button{min-width:48px;min-height:42px}}
+
+/* Cute candy-block arcade skin */
+:root{--bg:#fff8fc;--panel:#fff;--ink:#493d62;--muted:#887d9e;--dim:#aa9fba;--line:#f0d9eb;--cyan:#67cfe0;--pink:#f48fbd;--lime:#a8d987;--purple:#b6a0ed}
+body{background:radial-gradient(ellipse at 10% 0%,#ffe0f0 0,transparent 36%),radial-gradient(ellipse at 90% 10%,#e4e0ff 0,transparent 34%),#fff8fc;color:var(--ink)}
+header{background:#fffaf3eF;border-color:#f0d9eb;color:#887d9e}
+.logo{color:#65527f}.logo b{color:#f18bbd;text-shadow:none}
+.top-note,.top-right,.side-label,.sidebar button,.side-bottom p,footer{color:#8c7c9e}
+.sidebar{background:#fff9ffcc;border-color:#f0d9eb}
+nav button{border-radius:14px;color:#766987}nav button.active{background:#ffe8f3;color:#9d5680;border-color:#f5c4dc}
+nav button i{color:#b28dbb}
+.primary{background:linear-gradient(135deg,#f5a6cb,#c5b5f5);color:#fff;border-radius:999px;box-shadow:0 5px 0 #e7c4df}
+.secondary{border-radius:999px;background:#fff0f7;color:#9a6e91;border-color:#f0cde3}
+.article h1,.hero h1{color:#55456d}.pink,.article h1 em,.hero h1 em{color:#e989b7}
+.experiment,.fact,.mission-intro,.question-strip{background:#fff;border-color:#f0d9eb;border-radius:22px;box-shadow:0 10px 30px #b98da511}
+.experiment h2,.mission-intro h2{color:#5c4b72}
+.choices button,.rules button,.answers button{background:#fff7fc;border-color:#efd8e9;border-radius:16px;color:#665579}
+.choices button:hover,.answers button:hover:not(:disabled){border-color:#eaa4c8;background:#fff0f7}
+.result{background:#fff5fa;border-color:#f0d5e6;border-radius:16px}
+.arcade{background:linear-gradient(145deg,#fffafd,#fff3fa);border:1px solid #f1d8eb;border-radius:25px;padding:clamp(16px,3vw,30px);box-shadow:0 14px 40px #bd8db31a}
+.arcade-head h2{color:#765a91;font-size:32px}
+.arcade-head p{color:#8c7b9d}
+.arcade-stats{background:#fff;border:1px solid #f0d8eb;border-radius:16px;box-shadow:0 5px 14px #d8b5d01c}
+.arcade-stats span{color:#9a8aa9}.arcade-stats b{color:#69b9c9}.arcade-stats span:nth-child(2) b{color:#e98ab6}
+.arcade-screen{border:4px solid #fff;border-radius:22px;background:#f9eafa;box-shadow:0 8px 0 #edd9ee;overflow:hidden}
+.arcade-screen canvas{image-rendering:pixelated}
+.arcade-overlay{background:#fff5f6d9;backdrop-filter:blur(7px)}
+.arcade-overlay small{color:#a17bb5}.arcade-overlay h3{color:#d77eaa}.arcade-overlay p{color:#806f91}
+.arcade-controls{color:#8d7a9d}.arcade-controls>span{color:#907e9f}.arcade-controls>span b{color:#8d79bd}
+.arcade-controls button{border:2px solid #f0cfe4;border-radius:14px;background:#fff;color:#a77eb2;box-shadow:0 3px 0 #ead5e8}
+.arcade-controls button:active{background:#ffe8f3}
+.arcade-controls #dash-pause{color:#967d9d;background:#fff8fc}
+.micro{color:#998aa5}
+@media(max-width:760px){.arcade{padding:16px 12px}.arcade-screen{border-width:3px}.arcade-head h2{font-size:26px}}
