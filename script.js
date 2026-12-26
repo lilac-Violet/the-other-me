@@ -27,4 +27,5 @@ function loop(now){if(!active)return;let dt=Math.min((now-last)/1000,.04);last=n
 const py=H-65;items=items.filter(o=>{if(o.lane===lane&&Math.abs(o.y-py)<24){if(o.type==='shard')score+=10;else lives--;return false}return o.y<H+25});hud();draw();if(lives<=0||left<=0){end(left>0&&lives>0);return}raf=requestAnimationFrame(loop)}
 start.addEventListener('click',startRun);pause.addEventListener('click',togglePause);$('dash-left').addEventListener('click',()=>move(-1));$('dash-right').addEventListener('click',()=>move(1));window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key)&&document.querySelector('#p-mission').classList.contains('active')){e.preventDefault();move(e.key==='ArrowLeft'||e.key.toLowerCase()==='a'?-1:1)}if(e.key===' '&&document.querySelector('#p-mission').classList.contains('active')&&(active||paused)){e.preventDefault();togglePause()}});
 canvas.addEventListener('pointerdown',e=>{if(!active||paused)return;const r=canvas.getBoundingClientRect();move(e.clientX<r.left+r.width/2?-1:1)});document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)togglePause()});reset()})();
-\n})();
+
+})();
