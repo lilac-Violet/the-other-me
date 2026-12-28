@@ -21,21 +21,19 @@
   const ctx = canvas.getContext("2d");
   const sliders = {xw:$("#xwSlider"),yw:$("#ywSlider"),zw:$("#zwSlider")};
   const outputs = {xw:$("#xwValue"),yw:$("#ywValue"),zw:$("#zwValue")};
-  let angles = {xw:24,yw:-18,zw:12}, auto = true, dragging = false, last = null, animationId;
+  let angles = {xw:24,yw:-18,zw:12}, auto = true, dragging = false, last = null;
   const vertices = [];
   for (let i=0;i<16;i++) vertices.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1,(i&8)?1:-1]);
   const edges = [];
   for(let i=0;i<16;i++) for(let bit=0;bit<4;bit++){const j=i^(1<<bit);if(i<j)edges.push([i,j,bit]);}
-  const rotate=(p,a,b,t)=>{const c=Math.cos(t),s=Math.sin(t),q=p[a]*c-p[b]*s;p[a]=q;p[b]=p[a]*s+p[b]*c;};
+  const rotate=(p,a,b,t)=>{const c=Math.cos(t),s=Math.sin(t),oldA=p[a],oldB=p[b];p[a]=oldA*c-oldB*s;p[b]=oldA*s+oldB*c;};
   function project(v) {
     const p=v.slice();
     rotate(p,0,3,angles.xw*Math.PI/180);
     rotate(p,1,3,angles.yw*Math.PI/180);
     rotate(p,2,3,angles.zw*Math.PI/180);
     const w=3.3/(3.3-p[3]);
-    const x=(p[0]*.92+p[2]*.22)*w;
-    const y=(p[1]*.92-p[2]*.18)*w;
-    return {x,y,z:p[2],w:p[3]};
+    return {x:(p[0]*.92+p[2]*.22)*w,y:(p[1]*.92-p[2]*.18)*w,z:p[2],w:p[3]};
   }
   function resize(){
     const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
@@ -47,8 +45,7 @@
     ctx.clearRect(0,0,width,height);
     const points=vertices.map(project),scale=Math.min(width*.29,height*.35);
     const screen=points.map(p=>({x:width/2+p.x*scale,y:height/2+p.y*scale,z:p.z,w:p.w}));
-    edges.sort((a,b)=>((points[a[0]].w+points[a[1]].w)-(points[b[0]].w+points[b[1]].w)));
-    edges.forEach(([a,b,bit])=>{
+    edges.slice().sort((a,b)=>((points[a[0]].w+points[a[1]].w)-(points[b[0]].w+points[b[1]].w))).forEach(([a,b,bit])=>{
       const p=screen[a],q=screen[b];
       ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
       ctx.strokeStyle=bit===3?"rgba(231,160,111,.88)":"rgba(201,224,201,.62)";
@@ -70,7 +67,7 @@
   canvas.addEventListener("pointerdown",event=>{dragging=true;last={x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);});
   canvas.addEventListener("pointermove",event=>{if(!dragging||!last)return;const dx=event.clientX-last.x,dy=event.clientY-last.y;last={x:event.clientX,y:event.clientY};angles.yw+=dx*.65;angles.xw+=dy*.65;sync();});
   const stopDrag=()=>{dragging=false;last=null;};canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);
-  function animate(){if(auto&&!dragging){angles.zw+=.12;angles.yw+=.045;sync();}animationId=requestAnimationFrame(animate);}
+  function animate(){if(auto&&!dragging){angles.zw+=.12;angles.yw+=.045;sync();}requestAnimationFrame(animate);}
   if("ResizeObserver" in window){new ResizeObserver(()=>{resize();draw();}).observe(canvas);}else window.addEventListener("resize",()=>{resize();draw();});
   resize();sync();animate();
 
