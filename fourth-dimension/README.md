@@ -1,22 +1,21 @@
-# The Fourth Dimension — Field Notes 002
+# The Fourth Dimension — Field Notes
 
-An interactive, editorial-style explainer about the fourth spatial dimension.
+An interactive, browser-based explainer that helps visitors build intuition for a fourth spatial dimension through analogies, a live tesseract projection, cross-section exploration, and a short quiz.
 
 ## Explore
-- A visual thought experiment about how a 2D being might experience a 3D object.
-- A dimension selector that builds intuition from a line to a tesseract.
-- A live 4D hypercube projection with XW, YW and ZW rotation controls, drag interaction, pause and reset.
-- A quick knowledge check with an explanation.
+- A dimension-by-dimension intuition builder (1D to 4D)
+- A live 4D hypercube projection with four rotation-plane controls
+- Drag and touch interaction, pause, and reset
+- A cross-section analogy with a movable slice
+- A three-question knowledge check with feedback and scoring
+- Responsive layout and reduced-motion-friendly styling
 
 ## Run locally
-Open `index.html` in a browser. No build step, package installation, API key or server is required. The page uses plain HTML, CSS and JavaScript. Google Fonts are loaded online; system fallbacks are included.
+Open `index.html` in a modern browser. No build step, package install, API key, or server is required.
 
-## Project structure
-- `index.html` — page content and structure
-- `styles.css` — responsive visual design
-- `script.js` — dimension selector, tesseract projection and quiz
+Google Fonts are loaded online; system fallbacks are included.
 
-## Note on the visual
-The tesseract is represented by a 2D projection of a mathematically rotated 4D hypercube. It is an illustration of a projection, not a literal view of a fourth direction.
+## The maths, briefly
+The tesseract starts with 16 vertices whose coordinates are all combinations of -1 and +1 in four dimensions. Its 32 edges connect vertex pairs that differ in exactly one coordinate. The script applies rotations in the XW, YW, ZW and XY planes, then uses perspective projections to draw a 2D representation on the canvas.
 
-Made as an interactive learning project.
+This is an educational projection, not a literal view of a 4D object.

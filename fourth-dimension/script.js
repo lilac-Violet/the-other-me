@@ -1,83 +1,86 @@
 (() => {
-  const $ = (selector) => document.querySelector(selector);
-  const dimensionData = {
-    1: {kicker:"ONE DIRECTION",title:"A line",text:"A line has length. You can move forwards or backwards along one axis. Add a new independent direction and a new kind of shape becomes possible.",equation:"1D  →  length",svg:'<path d="M65 105H235" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="105" r="5" fill="#df774d"/><circle cx="235" cy="105" r="5" fill="#df774d"/>'},
-    2: {kicker:"TWO DIRECTIONS",title:"A square",text:"Add a direction at right angles to the first and a line can sweep out a square. Now a flat shape has both length and width.",equation:"2D  →  length × width",svg:'<path d="M85 55H215V185H85Z" fill="#dce5dc" stroke="currentColor" stroke-width="2.5"/><path d="M85 55 215 185" stroke="#df774d" stroke-width="1.5" stroke-dasharray="4 5"/>'},
-    3: {kicker:"THREE DIRECTIONS",title:"A cube",text:"Add depth, perpendicular to both existing directions. A square can sweep through space to make a cube — the kind of space we move through every day.",equation:"3D  →  length × width × depth",svg:'<path d="M70 78 155 35 240 78 155 121Z M70 78V174L155 217V121 M240 78V174L155 217" fill="#dce5dc" fill-opacity=".65" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>'},
-    4: {kicker:"FOUR DIRECTIONS",title:"A tesseract",text:"Add one more independent direction — often labelled W. We cannot point to it in ordinary space, but we can calculate a 4D shape and study its 3D projections.",equation:"4D  →  length × width × depth × W",svg:'<path d="M65 70 150 28 235 70 150 112Z M65 70V165L150 207V112 M235 70V165L150 207 M95 83 150 56 205 83 150 110Z M95 83V145L150 173V110 M205 83V145L150 173 M65 70 95 83 M150 28 150 56 M235 70 205 83 M150 112 150 110 M65 165 95 145 M235 165 205 145 M150 207 150 173" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'}
-  };
-  const visual = $("#dimensionVisual");
-  document.querySelectorAll(".dimension-tab").forEach(button => button.addEventListener("click", () => {
-    document.querySelectorAll(".dimension-tab").forEach(item => item.classList.toggle("active", item === button));
-    const data = dimensionData[button.dataset.dimension];
-    $("#dimensionKicker").textContent = data.kicker;
-    $("#dimensionTitle").textContent = data.title;
-    $("#dimensionText").textContent = data.text;
-    $("#dimensionEquation").textContent = data.equation;
-    visual.innerHTML = '<svg viewBox="0 0 300 230" aria-hidden="true">' + data.svg + '</svg>';
-  }));
-
-  const canvas = $("#tesseractCanvas");
+  const $ = (s) => document.querySelector(s);
+  const canvas = $("#tesseract");
   const ctx = canvas.getContext("2d");
-  const sliders = {xw:$("#xwSlider"),yw:$("#ywSlider"),zw:$("#zwSlider")};
-  const outputs = {xw:$("#xwValue"),yw:$("#ywValue"),zw:$("#zwValue")};
-  let angles = {xw:24,yw:-18,zw:12}, auto = true, dragging = false, last = null;
+  const sliders = ["xw","yw","zw","xy"];
+  const angles = {xw:24,yw:32,zw:12,xy:0};
+  let paused = false, dragging = false, lastX = 0, lastY = 0, raf = 0;
   const vertices = [];
-  for (let i=0;i<16;i++) vertices.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1,(i&8)?1:-1]);
+  for(let i=0;i<16;i++) vertices.push([i&1?1:-1,i&2?1:-1,i&4?1:-1,i&8?1:-1]);
   const edges = [];
   for(let i=0;i<16;i++) for(let bit=0;bit<4;bit++){const j=i^(1<<bit);if(i<j)edges.push([i,j,bit]);}
-  const rotate=(p,a,b,t)=>{const c=Math.cos(t),s=Math.sin(t),oldA=p[a],oldB=p[b];p[a]=oldA*c-oldB*s;p[b]=oldA*s+oldB*c;};
-  function project(v) {
-    const p=v.slice();
-    rotate(p,0,3,angles.xw*Math.PI/180);
-    rotate(p,1,3,angles.yw*Math.PI/180);
-    rotate(p,2,3,angles.zw*Math.PI/180);
-    const w=3.3/(3.3-p[3]);
-    return {x:(p[0]*.92+p[2]*.22)*w,y:(p[1]*.92-p[2]*.18)*w,z:p[2],w:p[3]};
+  const rad = d => d*Math.PI/180;
+  function rotate4(p, plane, a){
+    const [i,j]=plane, c=Math.cos(a),s=Math.sin(a),q=p.slice();
+    q[i]=p[i]*c-p[j]*s;q[j]=p[i]*s+p[j]*c;return q;
+  }
+  function project(p){
+    let q=p.slice();
+    q=rotate4(q,[0,3],rad(angles.xw));
+    q=rotate4(q,[1,3],rad(angles.yw));
+    q=rotate4(q,[2,3],rad(angles.zw));
+    q=rotate4(q,[0,1],rad(angles.xy));
+    const w=3.5/(3.5-q[3]);
+    const x=q[0]*w,y=q[1]*w,z=q[2]*w;
+    const perspective=4.2/(4.2-z);
+    return [x*perspective,y*perspective,z,q[3]];
+  }
+  function draw(){
+    const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,scale=Math.min(w,h)*.235;
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    ctx.strokeStyle="rgba(226,235,224,.09)";ctx.lineWidth=1;
+    for(let r=35;r<Math.min(w,h)*.45;r+=35){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();}
+    ctx.restore();
+    const pts=vertices.map(project).map(p=>({x:cx+p[0]*scale,y:cy-p[1]*scale,z:p[2],w:p[3]}));
+    const ordered=edges.map(([a,b,axis])=>({a:pts[a],b:pts[b],axis,depth:(pts[a].z+pts[b].z)/2})).sort((a,b)=>a.depth-b.depth);
+    ordered.forEach(e=>{
+      const hidden=e.axis===3;
+      ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);
+      ctx.strokeStyle=hidden?"rgba(217,119,77,.82)":"rgba(189,215,193,.82)";
+      ctx.lineWidth=hidden?2.5:1.7;ctx.stroke();
+    });
+    pts.forEach((p,i)=>{
+      ctx.beginPath();ctx.arc(p.x,p.y, i%2===0?4:3,0,Math.PI*2);
+      ctx.fillStyle=i%2===0?"#e28b61":"#d8e4d7";ctx.fill();
+    });
+    ctx.fillStyle="rgba(224,232,221,.55)";ctx.font="12px monospace";ctx.textAlign="center";
+    ctx.fillText("W",cx+scale*1.55,cy-scale*1.18);
   }
   function resize(){
     const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
-    canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+    canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.width*650/900*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.width*650/900*dpr);draw();
   }
-  function draw(){
-    const width=canvas.clientWidth,height=canvas.clientHeight;
-    ctx.clearRect(0,0,width,height);
-    const points=vertices.map(project),scale=Math.min(width*.29,height*.35);
-    const screen=points.map(p=>({x:width/2+p.x*scale,y:height/2+p.y*scale,z:p.z,w:p.w}));
-    edges.slice().sort((a,b)=>((points[a[0]].w+points[a[1]].w)-(points[b[0]].w+points[b[1]].w))).forEach(([a,b,bit])=>{
-      const p=screen[a],q=screen[b];
-      ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
-      ctx.strokeStyle=bit===3?"rgba(231,160,111,.88)":"rgba(201,224,201,.62)";
-      ctx.lineWidth=bit===3?2.1:1.25;ctx.stroke();
-    });
-    screen.forEach((p,i)=>{
-      ctx.beginPath();ctx.arc(p.x,p.y,2.6+(p.w+1)*.45,0,Math.PI*2);
-      ctx.fillStyle=i%2?"#e7a06f":"#d9e7d6";ctx.fill();
-    });
-    $("#rotationReadout").textContent=`XW ${Math.round(angles.xw)}° · YW ${Math.round(angles.yw)}° · ZW ${Math.round(angles.zw)}°`;
+  // Canvas uses CSS-sized coordinates after DPR scaling.
+  function render(){
+    if(!paused){if(!dragging){angles.xw+=.10;angles.yw+=.065;sliders.forEach(k=>{$("#"+k+"-value").textContent=Math.round(angles[k])+"°";$("#"+k).value=Math.round(angles[k]);});}}
+    draw();raf=requestAnimationFrame(render);
   }
-  function sync(){
-    Object.keys(sliders).forEach(key=>{sliders[key].value=angles[key];outputs[key].value=Math.round(angles[key])+"°";});
-    draw();
-  }
-  Object.keys(sliders).forEach(key=>sliders[key].addEventListener("input",()=>{angles[key]=Number(sliders[key].value);outputs[key].value=Math.round(angles[key])+"°";draw();}));
-  $("#pauseButton").addEventListener("click",()=>{auto=!auto;$("#pauseButton").textContent=auto?"Ⅱ Pause":"▶ Resume";});
-  $("#resetButton").addEventListener("click",()=>{angles={xw:24,yw:-18,zw:12};auto=true;$("#pauseButton").textContent="Ⅱ Pause";sync();});
-  canvas.addEventListener("pointerdown",event=>{dragging=true;last={x:event.clientX,y:event.clientY};canvas.setPointerCapture(event.pointerId);});
-  canvas.addEventListener("pointermove",event=>{if(!dragging||!last)return;const dx=event.clientX-last.x,dy=event.clientY-last.y;last={x:event.clientX,y:event.clientY};angles.yw+=dx*.65;angles.xw+=dy*.65;sync();});
-  const stopDrag=()=>{dragging=false;last=null;};canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);
-  function animate(){if(auto&&!dragging){angles.zw+=.12;angles.yw+=.045;sync();}requestAnimationFrame(animate);}
-  if("ResizeObserver" in window){new ResizeObserver(()=>{resize();draw();}).observe(canvas);}else window.addEventListener("resize",()=>{resize();draw();});
-  resize();sync();animate();
+  sliders.forEach(k=>$("#"+k).addEventListener("input",e=>{angles[k]=Number(e.target.value);$("#"+k+"-value").textContent=angles[k]+"°";draw();}));
+  $("#pause-btn").addEventListener("click",()=>{paused=!paused;$("#pause-btn").textContent=paused?"▶ Resume":"Ⅱ Pause";$("#rotation-status").textContent=paused?"ROTATION PAUSED":"ROTATION ACTIVE";});
+  $("#reset-btn").addEventListener("click",()=>{Object.assign(angles,{xw:24,yw:32,zw:12,xy:0});sliders.forEach(k=>{$("#"+k).value=angles[k];$("#"+k+"-value").textContent=angles[k]+"°";});paused=true;$("#pause-btn").textContent="▶ Resume";$("#rotation-status").textContent="ROTATION PAUSED";draw();});
+  function pointerDown(e){dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture?.(e.pointerId);}
+  function pointerMove(e){if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;angles.xy+=dx*.55;angles.xw+=dy*.55;sliders.forEach(k=>{$("#"+k).value=Math.max(-180,Math.min(180,angles[k]));$("#"+k+"-value").textContent=Math.round(angles[k])+"°";});draw();}
+  canvas.addEventListener("pointerdown",pointerDown);canvas.addEventListener("pointermove",pointerMove);["pointerup","pointercancel","lostpointercapture"].forEach(ev=>canvas.addEventListener(ev,()=>dragging=false));
+  window.addEventListener("resize",resize);resize();render();
 
-  const answerButtons=[...document.querySelectorAll(".answer")];
-  answerButtons.forEach(button=>button.addEventListener("click",()=>{
-    const correct=button.dataset.answer==="b";
-    answerButtons.forEach(item=>{item.disabled=true;if(item.dataset.answer==="b")item.classList.add("correct");});
-    if(!correct)button.classList.add("incorrect");
-    $("#quizFeedback").textContent=correct?"Exactly. A tesseract is the 4D analogue of a cube. Just as a cube has six square faces, a tesseract has eight cubic cells.":"Not quite. The answer is B: a cube. A tesseract extends the cube idea into a fourth spatial dimension.";
-    $("#tryAgain").hidden=false;
-  }));
-  $("#tryAgain").addEventListener("click",()=>{answerButtons.forEach(item=>{item.disabled=false;item.classList.remove("correct","incorrect");});$("#quizFeedback").textContent="Choose an answer to reveal the explanation.";$("#tryAgain").hidden=true;});
+  const slice=$("#slice-range"),sliceShape=$("#slice-shape"),slicePlane=document.querySelector(".slice-plane");
+  function updateSlice(){const v=Number(slice.value);$("#slice-value").textContent=v+"%";slicePlane.style.top=(15+v*.7)+"%";const width=25+Math.sin(v/100*Math.PI)*75;sliceShape.style.width=width*2.1+"px";sliceShape.style.height=width*2.1+"px";$("#slice-caption").textContent=v<15?"Near the edge, the cross-section is tiny.":v>85?"As the slice approaches the far edge, it becomes small again.":"Move toward the middle: the cross-section grows, then shrinks."; }
+  slice.addEventListener("input",updateSlice);updateSlice();
+
+  const questions=[
+    {q:"How many spatial directions does a 4D object have?",a:["Three, plus time","Four independent spatial directions","Four directions, but one is diagonal"],correct:1,why:"A fourth spatial dimension means one more independent direction—not time."},
+    {q:"What is the tesseract on your screen?",a:["A real 4D object displayed directly","A 3D shadow/projection of a 4D hypercube","A cube with a hole inside"],correct:1,why:"The drawing is a projection. It helps us see relationships, but it is not the full 4D object."},
+    {q:"How many cubic cells make up the boundary of a tesseract?",a:["Four","Six","Eight"],correct:2,why:"A tesseract has eight cubic cells, just as a cube has six square faces."}
+  ];
+  let qi=0,score=0,answered=false;
+  function showQuestion(){
+    const q=questions[qi];answered=false;$("#quiz-step").textContent="QUESTION 0"+(qi+1)+" / 03";$("#quiz-progress-fill").style.width=((qi+1)/3*100)+"%";$("#question-text").textContent=q.q;$("#quiz-feedback").textContent="";$("#quiz-score").textContent="SCORE "+score+" / 3";$("#next-question").disabled=true;$("#next-question").textContent=qi===2?"See results →":"Next question →";
+    $("#answers").innerHTML="";q.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.type="button";b.textContent=answer;b.addEventListener("click",()=>choose(i));$("#answers").appendChild(b);});
+  }
+  function choose(i){if(answered)return;answered=true;const q=questions[qi],buttons=[...document.querySelectorAll(".answer")];buttons.forEach((b,n)=>{b.disabled=true;if(n===q.correct)b.classList.add("correct");else if(n===i)b.classList.add("incorrect");});if(i===q.correct)score++;$("#quiz-feedback").textContent=(i===q.correct?"✓ Correct! ":"Not quite. ")+q.why;$("#quiz-score").textContent="SCORE "+score+" / 3";$("#next-question").disabled=false;}
+  $("#next-question").addEventListener("click",()=>{if(!answered)return;if(qi<2){qi++;showQuestion();}else{$("#quiz-card").innerHTML='<div class="results"><p class="eyebrow">FIELD NOTES COMPLETE</p><h3>You scored '+score+' / 3</h3><p>'+(score===3?"Excellent dimensional thinking. Keep exploring!":score===2?"Nice work. One more look around the lab might make it click.":"Every new dimension starts with a question. Try the lab again and take another shot.")+'</p><button class="button button-dark" id="retry-quiz" type="button">↺ Try again</button></div>';$("#retry-quiz").addEventListener("click",()=>{qi=0;score=0;$("#quiz-card").innerHTML='<div class="quiz-progress"><span id="quiz-step"></span><div><i id="quiz-progress-fill"></i></div></div><h3 id="question-text"></h3><div class="answers" id="answers"></div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div><div class="quiz-footer"><span id="quiz-score"></span><button class="button button-dark" id="next-question" type="button" disabled></button></div>';$("#next-question").addEventListener("click",nextQuiz);showQuestion();});}});
+  function nextQuiz(){if(!answered)return;if(qi<2){qi++;showQuestion();}}
+  showQuestion();
 })();

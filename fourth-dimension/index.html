@@ -4,116 +4,118 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f3f0e8">
-  <meta name="description" content="An interactive field guide to the fourth dimension. Rotate a tesseract, explore dimensions, and test your intuition.">
-  <title>The Fourth Dimension — Field Notes 002</title>
+  <meta name="description" content="A hands-on journey into the fourth dimension. Rotate a tesseract, explore projections and test your intuition.">
+  <title>The Fourth Dimension — A Field Guide to 4D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="paper-grain" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="#top"><span class="brand-mark">✳</span> FIELD NOTES <span class="brand-divider">/</span> 002</a>
-    <nav aria-label="Main navigation"><a href="#idea">The idea</a><a href="#dimensions">Dimensions</a><a href="#experiment">Experiment</a><a href="#test">Quick test</a></nav>
-    <span class="edition">A SMALL GUIDE TO BIG SPACE</span>
+    <a class="brand" href="#top" aria-label="The Fourth Dimension home"><span class="brand-mark">4D</span><span>FIELD NOTES <i>/ 001</i></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#idea">The idea</a><a href="#lab">The lab</a><a href="#slices">Cross-sections</a><a href="#check">Test yourself</a>
+    </nav>
+    <a class="top-cta" href="#lab">Enter the lab <span>↗</span></a>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero section-wrap">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> MATHEMATICS · GEOMETRY · IMAGINATION</p>
-        <h1>What if space<br>had <em>one more</em><br>direction?</h1>
-        <p class="hero-lede">We know left and right, forward and back, up and down. But what would a fourth spatial direction even look like?</p>
-        <a class="text-link" href="#experiment">Meet the tesseract <span>↘</span></a>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> AN INTERACTIVE FIELD GUIDE · 4 DIMENSIONS</p>
+        <h1>Can you imagine<br>the <em>unimaginable?</em></h1>
+        <p class="hero-lede">We live in three dimensions. But what would a fourth look like? You can't point in its direction. You can't step into it. You can, however, explore its clues.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#idea">Start exploring <span>↓</span></a><span class="reading-time">6 MIN READ · INTERACTIVE</span></div>
       </div>
-      <div class="hero-art" aria-label="Abstract line drawing of a projected tesseract">
+      <div class="hero-art" aria-label="Abstract wireframe illustration of a tesseract">
         <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <svg viewBox="0 0 520 430" role="img" aria-label="A geometric wireframe projection of a tesseract">
-          <g fill="none" stroke="#1f4b3c" stroke-width="1.5" stroke-linejoin="round">
-            <path d="M100 120 260 48 420 120 260 194Z M100 120V304L260 378V194 M420 120V304L260 378"/>
-            <path d="M160 146 260 100 360 146 260 192Z M160 146V260L260 306V192 M360 146V260L260 306"/>
-            <path d="M100 120 160 146 M260 48 260 100 M420 120 360 146 M260 194 260 192 M100 304 160 260 M420 304 360 260 M260 378 260 306"/>
+        <svg class="hero-tesseract" viewBox="0 0 520 430" role="img" aria-label="Two cubes connected at corresponding corners, representing a tesseract projection">
+          <g fill="none" stroke="#244b3d" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M90 118 L260 70 L390 145 L220 195 Z M90 118 L90 300 L220 380 L220 195 M220 195 L390 145 L390 325 L220 380 M90 300 L260 252 L390 325 M260 70 L260 252"/>
+            <path d="M165 38 L335 0 L465 75 L295 125 Z M165 38 L165 220 L295 310 L295 125 M295 125 L465 75 L465 255 L295 310 M165 220 L335 172 L465 255 M335 0 L335 172" opacity=".52"/>
+            <path d="M90 118 L165 38 M260 70 L335 0 M390 145 L465 75 M220 195 L295 125 M90 300 L165 220 M260 252 L335 172 M390 325 L465 255 M220 380 L295 310" stroke="#d9774d" stroke-width="2.8"/>
           </g>
-          <g fill="#df774d"><circle cx="100" cy="120" r="4"/><circle cx="420" cy="120" r="4"/><circle cx="260" cy="48" r="4"/><circle cx="260" cy="378" r="4"/></g>
+          <g fill="#d9774d"><circle cx="90" cy="118" r="5"/><circle cx="390" cy="145" r="5"/><circle cx="295" cy="310" r="5"/></g>
         </svg>
-        <span class="art-caption">FIG. 01 — A SHADOW OF A HYPERCUBE</span>
+        <span class="art-caption">A SHADOW OF A HIGHER-DIMENSIONAL OBJECT</span>
+        <span class="art-index">FIG. 01</span>
       </div>
-      <div class="hero-index">01 <span>—</span> 04</div>
+      <div class="hero-bottom"><span>SCROLL TO QUESTION YOUR REALITY</span><span>01 — 05</span></div>
     </section>
 
-    <section class="intro section-grid" id="idea">
-      <div class="section-label"><span>01 / THE IDEA</span><span class="label-line"></span></div>
-      <div class="section-content">
-        <p class="overline">A THOUGHT EXPERIMENT</p>
-        <h2>Imagine explaining<br><em>“up”</em> to a flat world.</h2>
-        <div class="two-columns">
-          <p>Picture a tiny character living on a sheet of paper. Their entire universe is flat: they can move left, right, forward and back, but “up” is not part of their world.</p>
-          <p>If a ball passed through their flat universe, they might see a dot appear, grow into a circle, then shrink and disappear. They would only see a <strong>slice</strong> of something bigger.</p>
-        </div>
-        <div class="note-card"><span class="note-symbol">↗</span><p><strong>Now flip the thought around.</strong> If a four-dimensional object passed through our 3D space, we might only observe changing 3D slices of it. Our brains are not built to picture that extra direction directly.</p></div>
-      </div>
-    </section>
+    <section class="intro-band"><div class="section-wrap intro-grid"><p class="eyebrow">THE BIG QUESTION</p><p class="intro-statement">What if “up, down, left, right, forward, back” <em>weren't the whole story?</em></p><p class="intro-note">A fourth spatial dimension is not time. It's another direction in space—one our brains aren't built to picture directly.</p></div></section>
 
-    <section class="dimension-section" id="dimensions">
-      <div class="section-label"><span>02 / BUILDING DIMENSIONS</span><span class="label-line"></span></div>
-      <div class="dimension-heading"><div><p class="overline">FROM SIMPLE TO STRANGE</p><h2>One step at a time.</h2></div><p>Choose a dimension to see how each new direction changes the shape.</p></div>
-      <div class="dimension-tabs" role="group" aria-label="Choose a dimension">
-        <button class="dimension-tab active" data-dimension="1"><span>01</span> Line</button>
-        <button class="dimension-tab" data-dimension="2"><span>02</span> Square</button>
-        <button class="dimension-tab" data-dimension="3"><span>03</span> Cube</button>
-        <button class="dimension-tab" data-dimension="4"><span>04</span> Tesseract</button>
-      </div>
-      <div class="dimension-display">
-        <div class="dimension-visual" id="dimensionVisual"><svg viewBox="0 0 300 210" aria-hidden="true"><path d="M65 105H235" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="105" r="5" fill="#df774d"/><circle cx="235" cy="105" r="5" fill="#df774d"/></svg></div>
-        <div class="dimension-copy"><p class="overline" id="dimensionKicker">ONE DIRECTION</p><h3 id="dimensionTitle">A line</h3><p id="dimensionText">A line has length. You can move forwards or backwards along one axis. Add a new independent direction and a new kind of shape becomes possible.</p><div class="dimension-equation" id="dimensionEquation">1D <span>→</span> length</div></div>
-      </div>
-    </section>
-
-    <section class="experiment-section" id="experiment">
-      <div class="section-label"><span>03 / INTERACTIVE LAB</span><span class="label-line"></span></div>
-      <div class="experiment-heading"><div><p class="overline">THE MAIN EVENT</p><h2>Meet the <em>tesseract.</em></h2></div><p>A tesseract is to a cube what a cube is to a square: its four-dimensional cousin. Rotate the projection and watch its shadow shift.</p></div>
-      <div class="lab-layout">
-        <div class="canvas-wrap">
-          <div class="canvas-topline"><span><i class="live-dot"></i> LIVE PROJECTION</span><span>4D → 3D → 2D</span></div>
-          <canvas id="tesseractCanvas" aria-label="Interactive rotating tesseract projection. Drag to rotate."></canvas>
-          <div class="canvas-bottomline"><span>DRAG TO ROTATE</span><span id="rotationReadout">XW 0° · YW 0° · ZW 0°</span></div>
-        </div>
-        <div class="lab-controls">
-          <p class="overline">ROTATION CONTROLS</p>
-          <p class="control-intro">A 4D rotation can happen in a plane that includes the extra W direction. Move the sliders to change the projection.</p>
-          <label class="slider-label" for="xwSlider"><span>XW PLANE</span><output id="xwValue">24°</output></label>
-          <input id="xwSlider" type="range" min="-180" max="180" value="24">
-          <label class="slider-label" for="ywSlider"><span>YW PLANE</span><output id="ywValue">-18°</output></label>
-          <input id="ywSlider" type="range" min="-180" max="180" value="-18">
-          <label class="slider-label" for="zwSlider"><span>ZW PLANE</span><output id="zwValue">12°</output></label>
-          <input id="zwSlider" type="range" min="-180" max="180" value="12">
-          <div class="control-buttons"><button id="pauseButton" class="button-dark">Ⅱ Pause</button><button id="resetButton" class="button-light">↺ Reset</button></div>
-          <div class="lab-fact"><span>✳</span><p><strong>What am I seeing?</strong><br>This is a 2D drawing of a 3D projection of a 4D object. Like a cube drawn on paper, it is a useful representation — not the whole thing.</p></div>
+    <section class="content-section section-wrap" id="idea">
+      <div class="section-heading"><p class="eyebrow">01 / BUILD AN INTUITION</p><h2>Imagine being<br><em>two-dimensional.</em></h2></div>
+      <div class="story-grid">
+        <div class="story-copy"><p>Imagine a tiny creature living on a perfectly flat sheet of paper. It can move left, right, forward and backward—but it has no idea what “above” means.</p><p>If you lifted it off the page, you could see its entire world from a direction it cannot even imagine. To the creature, you would seem almost magical.</p><p>Now flip the thought around. If a fourth spatial direction exists, a four-dimensional being might see our whole 3D world from a direction we cannot access.</p><div class="margin-note"><span>↳</span> The trick is to use lower dimensions as a ladder for our imagination.</div></div>
+        <div class="dimension-stack">
+          <article class="dimension-card"><span class="dim-number">01D</span><div class="dim-visual line-visual"><i></i></div><div><h3>A line</h3><p>One direction to move.</p></div></article>
+          <article class="dimension-card"><span class="dim-number">02D</span><div class="dim-visual square-visual"><i></i></div><div><h3>A square</h3><p>Length + width.</p></div></article>
+          <article class="dimension-card"><span class="dim-number">03D</span><div class="dim-visual cube-visual"><i></i></div><div><h3>A cube</h3><p>Length + width + height.</p></div></article>
+          <article class="dimension-card active-dim"><span class="dim-number">04D</span><div class="dim-visual hyper-visual"><i></i></div><div><h3>A tesseract</h3><p>One more independent direction.</p></div></article>
         </div>
       </div>
     </section>
 
-    <section class="quiz-section" id="test">
-      <div class="section-label"><span>04 / CHECK YOUR INTUITION</span><span class="label-line"></span></div>
-      <div class="quiz-card">
-        <div class="quiz-side"><p class="overline">FIELD CHECK 001</p><h2>Did the extra<br>dimension click?</h2><p>One question. No trick wording.</p><span class="quiz-stamp">THINK IN<br>4D ↗</span></div>
-        <div class="quiz-main">
-          <p class="question-count">QUESTION 01 <span>·</span> GEOMETRY</p>
-          <h3>A tesseract is the four-dimensional equivalent of a…</h3>
-          <div class="answers" id="answers">
-            <button class="answer" data-answer="a"><span>A</span> Triangle</button>
-            <button class="answer" data-answer="b"><span>B</span> Cube</button>
-            <button class="answer" data-answer="c"><span>C</span> Sphere</button>
+    <section class="lab-section" id="lab">
+      <div class="section-wrap">
+        <div class="lab-heading"><div><p class="eyebrow">02 / THE INTERACTIVE LAB</p><h2>Meet the <em>tesseract.</em></h2></div><p>A tesseract is to a cube what a cube is to a square. It's a 4D hypercube. You are looking at its 3D projection—like a shadow cast into a space we can see.</p></div>
+        <div class="lab-layout">
+          <div class="canvas-panel">
+            <div class="canvas-top"><span><i class="live-dot"></i> LIVE PROJECTION</span><span id="dimension-label">4D HYPERCUBE · 16 VERTICES</span></div>
+            <canvas id="tesseract" width="900" height="650" aria-label="Interactive projection of a rotating four-dimensional hypercube"></canvas>
+            <div class="canvas-bottom"><span>DRAG TO ROTATE · TOUCH ENABLED</span><span id="rotation-status">ROTATION ACTIVE</span></div>
           </div>
-          <p class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose an answer to reveal the explanation.</p>
-          <button class="try-again" id="tryAgain" hidden>Try again ↗</button>
+          <aside class="control-panel">
+            <p class="eyebrow">CONTROL ROOM</p><h3>Change the angle.</h3><p class="control-intro">In 3D, we rotate around axes. In 4D, rotations happen in planes. Try turning the object through planes that include the hidden W direction.</p>
+            <div class="slider-control"><div class="slider-label"><label for="xw">XW PLANE <small>left ↔ hidden</small></label><output id="xw-value">24°</output></div><input id="xw" type="range" min="-180" max="180" value="24"></div>
+            <div class="slider-control"><div class="slider-label"><label for="yw">YW PLANE <small>forward ↔ hidden</small></label><output id="yw-value">32°</output></div><input id="yw" type="range" min="-180" max="180" value="32"></div>
+            <div class="slider-control"><div class="slider-label"><label for="zw">ZW PLANE <small>vertical ↔ hidden</small></label><output id="zw-value">12°</output></div><input id="zw" type="range" min="-180" max="180" value="12"></div>
+            <div class="slider-control"><div class="slider-label"><label for="xy">XY PLANE <small>ordinary 3D turn</small></label><output id="xy-value">0°</output></div><input id="xy" type="range" min="-180" max="180" value="0"></div>
+            <div class="control-buttons"><button class="button button-dark" id="pause-btn" type="button">Ⅱ Pause</button><button class="button button-light" id="reset-btn" type="button">↺ Reset</button></div>
+            <p class="control-hint">TIP: Move one slider slowly. Watch how the inner and outer cubes change their relationship.</p>
+          </aside>
+        </div>
+        <div class="lab-footnotes"><div><span class="footnote-num">A</span><p><strong>16 vertices</strong><br>A tesseract has twice as many vertices as a cube.</p></div><div><span class="footnote-num">B</span><p><strong>32 edges</strong><br>Each vertex connects to four neighbours.</p></div><div><span class="footnote-num">C</span><p><strong>8 cubic cells</strong><br>Eight cubes form its boundary.</p></div><div><span class="footnote-num">D</span><p><strong>One projection</strong><br>This drawing is not the object itself.</p></div></div>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="slices">
+      <div class="section-heading"><p class="eyebrow">03 / LOOK FOR THE CLUES</p><h2>What would a 4D object<br><em>look like to us?</em></h2></div>
+      <div class="slice-grid">
+        <div class="slice-copy"><p>We cannot display a true 4D object on a 2D screen. Instead, we use two useful ideas: projections and cross-sections.</p><p>A projection is like a shadow. A cross-section is what you get when a shape passes through a lower-dimensional slice—like cutting a loaf of bread and looking at the exposed face.</p><div class="slice-callout"><span class="callout-symbol">✳</span><p>As a 3D object passes through a 2D plane, its cross-section can change shape. A 4D object passing through our 3D space could do something similar.</p></div></div>
+        <div class="slice-demo">
+          <div class="slice-stage"><div class="slice-shape" id="slice-shape"><span></span></div><div class="slice-plane"></div><span class="slice-axis">SLICE PLANE</span></div>
+          <label class="slice-slider" for="slice-range"><span>MOVE THE SLICE</span><output id="slice-value">50%</output></label>
+          <input id="slice-range" type="range" min="0" max="100" value="50">
+          <p class="slice-caption" id="slice-caption">Near the middle, the slice is widest.</p>
+          <p class="mini-disclaimer">A simplified analogy: this visual illustrates changing cross-sections, not a literal 4D rendering.</p>
         </div>
       </div>
     </section>
 
-    <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">✳</span> FIELD NOTES <span class="brand-divider">/</span> 002</a><p>THE FOURTH DIMENSION · A LITTLE MORE ROOM TO THINK.</p><a href="#top">BACK TO TOP ↑</a></footer>
+    <section class="quote-section"><div class="section-wrap quote-inner"><span class="quote-mark">“</span><blockquote>To understand a dimension above our own, we have to become comfortable with seeing only its shadow.</blockquote><p>THE FIELD GUIDE PRINCIPLE</p></div></section>
+
+    <section class="quiz-section section-wrap" id="check">
+      <div class="quiz-heading"><p class="eyebrow">04 / CHECK YOUR DIMENSIONAL THINKING</p><h2>Did it <em>click?</em></h2><p>Three quick questions. No pressure—curiosity is the point.</p></div>
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-progress"><span id="quiz-step">QUESTION 01 / 03</span><div><i id="quiz-progress-fill"></i></div></div>
+        <h3 id="question-text">How many spatial directions does a 4D object have?</h3>
+        <div class="answers" id="answers">
+          <button class="answer" data-answer="0">Three, plus time</button>
+          <button class="answer" data-answer="1">Four independent spatial directions</button>
+          <button class="answer" data-answer="2">Four directions, but one is diagonal</button>
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        <div class="quiz-footer"><span id="quiz-score">SCORE 0 / 3</span><button class="button button-dark" id="next-question" type="button" disabled>Next question →</button></div>
+      </div>
+    </section>
+
+    <section class="final-note"><div class="section-wrap final-inner"><p class="eyebrow">05 / TAKE IT WITH YOU</p><h2>You don't have to picture<br>the fourth dimension.</h2><p>You just have to understand what it would mean: another independent direction, beyond the three we know. The tesseract is one way to explore that possibility—and this is only the beginning.</p><a class="button button-dark" href="#top">Explore again ↑</a></div><span class="final-stamp">END OF<br>FIELD NOTES</span></section>
   </main>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">4D</span><span>FIELD NOTES <i>/ 001</i></span></a><p>MADE FOR THE CURIOUS · KEEP QUESTIONING.</p><a href="#top">BACK TO TOP ↑</a></footer>
   <script src="script.js"></script>
 </body>
 </html>
